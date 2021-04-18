@@ -11,8 +11,24 @@ A pirate gains few points for treasures and many for a boat, while a boat gains 
 In the repository, we find that both pirates and boats are mutating over the generations. For our purposes, we will cut the evolution of the boats entirely and leave them only with standard parameters in each generation, since evolving both sides would make it hard to compare the two different genetic algorithms with another. The implemented chance-based mutation for the pirates has a random chance to mutate each parameter every generation for a random percentage.
 
 ## Multi-non-uniform mutation
+The Multi-non-uniform mutation uses the non-uniform mutation not on just a single random parameter, but on all of them.
+The formula that is applied to each parameter every generation is:
+//image
+besides the information displayed here, we also have to note that **ai** and **bi** are boundary values for the min and max value of the parameter.
+This has a 50-50 chance of either increasing or decreasing the parameter value. As for how I will begin with taking a look at the function graph **f(G)**.
 
-![](https://ibb.co/2Sg9W9W)
+As you can see we have a standard exponential graph at our hands, which is parable-like with positive b and goes from positive infinity to negative infinity when b is negative. Furthermore, we can note that the extreme value changes happen before and after the generations, we look out for.
+This is because **f(G)** is only supposed to give us a non-uniform distribution of numbers between 0 and 1 while getting closer to 0 with each generation. We will notice that with higher **b** and lower **r1** we will approach 0 a lot faster. 
+So now that we understand the function, let's have a look at the rest of the formula.
+**xi +** shows only that we are indeed modifying the last value of the parameter and not simply making up a new one.
+the **bi - xi** makes sure that if we already have a high value, we will not be adding much more, but if we have a low value, we have a good chance of changing the value drastically. Likewise **ai + xi** does the same for the lower spectrum.
+The function **f(G)** multiplies the result of the change by a number between 0 and 1 as we have already discovered. As we begin with our evolution, we want to test out a variety of different values, so we mainly need values close to 1 from our function. But as we Advance in the evolution we already have found our strong genes, so we can try to adjust them more finely over time, thus we require values closer to 0 from our function. But we want to avoid the function becoming 0 because that would nullify mutation. From this we can take away that we should not choose a high parameter **b**, since higher **b** means hitting 0 faster.
+From testing out different **b** in the graphing calculator I decided that a reasonable value for **b** must be between 0.5 and 3, since everything above would render too many generations without further evolution.
+
+### Note
+I also made another version of the formula for min values below 0, that are not covered by the base formula. The adjusted formula is for the decreasing formula: **xi + (ai - xi)* f(G)**
+This was necessary since I discovered that without this, every parameter with the negative lower boundary would opt to maximize itself over the generations disregarding whether that is good or bad. For example, the pirates began dancing with one another since their interest in each other was maximized instead of minimized.
+
 
 
 Resources:
