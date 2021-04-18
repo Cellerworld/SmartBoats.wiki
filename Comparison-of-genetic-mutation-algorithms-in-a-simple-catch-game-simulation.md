@@ -29,6 +29,15 @@ From testing out different **b** in the graphing calculator I decided that a rea
 I also made another version of the formula for min values below 0, that are not covered by the base formula. The adjusted formula is for the decreasing formula: **xi + (ai - xi)* f(G)**
 This was necessary since I discovered that without this, every parameter with the negative lower boundary would opt to maximize itself over the generations disregarding whether that is good or bad. For example, the pirates began dancing with one another since their interest in each other was maximized instead of minimized.
 
+## Determining Generation parameters
+Since the project only implements lower boundaries for most of the parameters, I will have to add most of the upper boundaries and the missing lower ones. To do this I monitored the values for a few simulations and added about ~20% extra for the boundaries.
+
+With this, I started testing with the non-uniform mutation for good parameters in the test environment. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations. 
+Next, I started 100 generation tests to further test the used boundaries and see whether my deterministic approach holds true for more generations. The idea here is not that it has to be the same for every simulation, but that the trend should stay roughly the same. This worked out, but I found that there are some semi-random events happening too often, such as pirates hugging each other instead of hunting for boats/treasure, which is why I adjusted weights and made the variant of the non-uniform mutation for **r1 < 0.5**.
+
+# Comparing different b
+
+
 
 
 Resources:
