@@ -23,7 +23,7 @@ So now that we understand the function, let's have a look at the rest of the for
 **xi +** shows only that we are indeed modifying the last value of the parameter and not simply making up a new one.
 the **bi - xi** makes sure that if we already have a high value, we will not be adding much more, but if we have a low value, we have a good chance of changing the value drastically. Likewise **ai + xi** does the same for the lower spectrum.
 The function **f(G)** multiplies the result of the change by a number between 0 and 1 as we have already discovered. As we begin with our evolution, we want to test out a variety of different values, so we mainly need values close to 1 from our function. But as we Advance in the evolution we already have found our strong genes, so we can try to adjust them more finely over time, thus we require values closer to 0 from our function. But we want to avoid the function becoming 0 because that would nullify mutation. From this we can take away that we should not choose a high parameter **b**, since higher **b** means hitting 0 faster.
-From testing out different **b** in the graphing calculator I decided that a reasonable value for **b** must be between 0.5 and 3, since everything above would render too many generations without further evolution.
+From testing out different **b** in the graphing calculator I decided that a reasonable value for **b** must be between 0.5 and 3 since everything above would render too many generations without further evolution.
 
 ### Note
 I also made another version of the formula for min values below 0, that are not covered by the base formula. The adjusted formula is for the decreasing formula: **xi + (ai - xi)* f(G)**
@@ -34,6 +34,8 @@ Since the project only implements lower boundaries for most of the parameters, I
 
 With this, I started testing with the non-uniform mutation for good parameters in the test environment. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations. 
 Next, I started 100 generation tests to further test the used boundaries and see whether my deterministic approach holds true for more generations. The idea here is not that it has to be the same for every simulation, but that the trend should stay roughly the same. This worked out, but I found that there are some semi-random events happening too often, such as pirates hugging each other instead of hunting for boats/treasure, which is why I adjusted weights and made the variant of the non-uniform mutation for **r1 < 0.5**.
+
+I discovered that increasing the number of boats to 60 and the simulation time to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
 
 # Comparing different b
 
