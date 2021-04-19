@@ -10,6 +10,15 @@ The project used is based on a repository from Yvens Rebouças Serpa. There we h
 A pirate gains few points for treasures and many for a boat, while a boat gains a medium amount for treasures and dies when caught by a pirate.
 In the repository, we find that both pirates and boats are mutating over the generations. For our purposes, we will cut the evolution of the boats entirely and leave them only with standard parameters in each generation, since evolving both sides would make it hard to compare the two different genetic algorithms with another. The implemented chance-based mutation for the pirates has a random chance to mutate each parameter every generation for a random percentage.
 
+## What is going to be compared
+We will be comparing the non-uniform mutation under the use of different shape parameters.
+At this stage, we will be comparing their trend lines of the minimal, maximal and average points throughout 500 generations, as well as their average minimal, maximal and average points in total.
+
+In the second phase, I will be testing the winning implementation against the pre-implemented mutation. I will keep the pre-implemented mutation non-deterministically and make a series of simulations, to avoid getting circumstantial data.
+
+Here I will compare the best worst and average outcomes in points for both mutation forms. This will be done by comparing their trends and averages of total points.
+
+
 ## Multi-non-uniform mutation
 The Multi-non-uniform mutation uses the non-uniform mutation not on just a single random parameter, but on all of them.
 The formula that is applied to each parameter every generation is:
@@ -32,7 +41,11 @@ This was necessary since I discovered that without this, every parameter with th
 ## Determining Generation parameters
 Since the project only implements lower boundaries for most of the parameters, I will have to add most of the upper boundaries and the missing lower ones. To do this I monitored the values for a few simulations and added about ~20% extra for the boundaries.
 
-With this, I started testing with the non-uniform mutation for good parameters in the test environment. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations. 
+With this, I started testing with the non-uniform mutation for good parameters in the test environment. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations.
+
+### Note
+I did not make the multiple-choice decision on how the boats and pirates act deterministically. This is because I do not want the simulation to be convoluted by an unlucky selection of seeds and do want to see whether the algorithms can hold their learning curves stable even though there is some randomness involved. Furthermore, this makes it more valuable to run multiple simulations and find out how big the differences are. With this, I can also prove that the AI learns and evolves stable even under slightly random circumstances.
+
 Next, I started 100 generation tests to further test the used boundaries and see whether my deterministic approach holds true for more generations. The idea here is not that it has to be the same for every simulation, but that the trend should stay roughly the same. This worked out, but I found that there are some semi-random events happening too often, such as pirates hugging each other instead of hunting for boats/treasure, which is why I adjusted weights and made the variant of the non-uniform mutation for **r1 < 0.5**.
 
 I discovered that increasing the number of boats to 60 and the simulation time to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
