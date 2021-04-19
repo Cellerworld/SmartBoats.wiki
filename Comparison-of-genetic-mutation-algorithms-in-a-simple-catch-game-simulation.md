@@ -12,7 +12,7 @@ In the repository, we find that both pirates and boats are mutating over the gen
 
 ## What is going to be compared
 We will be comparing the non-uniform mutation under the use of different shape parameters.
-At this stage, we will be comparing their trend lines of the minimal, maximal and average points throughout 500 generations, as well as their average minimal, maximal and average points in total.
+At this stage, we will be comparing their trend lines of the minimal, maximal and average points throughout the generations, as well as their average minimal, maximal and average points in total.
 
 In the second phase, I will be testing the winning implementation against the pre-implemented mutation. I will keep the pre-implemented mutation non-deterministically and make a series of simulations, to avoid getting circumstantial data.
 
@@ -51,6 +51,13 @@ Next, I started 100 generation tests to further test the used boundaries and see
 I discovered that increasing the number of boats to 60 and the simulation time to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
 
 # Comparing different b
+Since my basic theory was that **0.5 <= b <= 3** the first 3 tests use 1,2 and 3 as values for **b**.
+
+The resulting graphs are:
+
+
+
+As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1, but with an increased generation count to 1000. My reasoning is that I want to see whether the trend keeps up and whether 1 is already the perfect shape parameter or whether we can still roughly fine-tune it. Also increasing the generations should theoretically increase the average points over the generations for a positively learning algorithm.
 
 
 
