@@ -57,7 +57,9 @@ The resulting graphs are:
 
 
 
-As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1, but with an increased generation count to 1000. My reasoning is that I want to see whether the trend keeps up and whether 1 is already the perfect shape parameter or whether we can still roughly fine-tune it. Also increasing the generations should theoretically increase the average points over the generations for a positively learning algorithm.
+As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1. My reasoning is that I can still compare the average data, but overall I am more interested in finding whether the learning ability is greater compared to the random mutation.
+
+
 
 
 
