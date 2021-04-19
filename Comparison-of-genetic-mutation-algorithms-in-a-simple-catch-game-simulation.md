@@ -60,6 +60,15 @@ The resulting graphs are:
 As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1. My reasoning is that I can still compare the average data, but overall I am more interested in finding whether the learning ability is greater compared to the random mutation.
 
 
+The 0.5 Graph has a great learning curve but has way too low average values to be useable. It has a steady but slow learning curve beginning with quite low values and climbing slowly.
+1.5 as a value has a more subtle learning curve for the maximum values but has better average values over the generations and better starting values.
+Furthermore, the minimum and average learning curves show a promising increase.
+Based on these circumstances I tried the last test with 1.25 for the value, hoping for a compromise between the learning curve of **b=1** with the good learning curves and **b=1.5** with the great average values.
+
+As you can see the results of the tests are what I was deducing. This also means that we can conclude that a higher b will give us better starting values and over 500 generations more average points, while a lower b will give us a better increase over time, but lower values at the start, giving us lower average points over the 500 generations.
+
+Because 1.25 is a great middle-ground giving us the best of both, it will be the contest or for the experiment against the random mutation.
+
 
 
 
