@@ -71,7 +71,7 @@ Because 1.25 and 0.5 are both interesting in their own regards I already started
 
 ## Comparing the two mutations forms
 
-To compare the two forms I will be performing 20 tests each and make Graphs out of them. I will compare their trends, their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
+To compare the two forms I will be performing 10 tests each and make Graphs out of them. I will compare their trends, their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
 
 Both will use the same parameter configuration and the environment is still being created deterministically.
 
