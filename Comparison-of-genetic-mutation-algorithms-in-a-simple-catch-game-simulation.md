@@ -35,7 +35,7 @@ The function **f(G)** multiplies the result of the change by a number between 0 
 From testing out different **b** in the graphing calculator I decided that a reasonable value for **b** must be between 0.5 and 3 since everything above would render too many generations without further evolution.
 
 ### Note
-I also made another version of the formula for min values below 0, that are not covered by the base formula. The adjusted formula is for the decreasing formula: **xi + (ai - xi)* f(G)**
+I also made another version of the formula for min values below 0, that are not covered by the base formula. The adjusted formula is for the decreasing formula and based on Andrea Garzellis(2008) research: **xi + (ai - xi)* f(G)**
 This was necessary since I discovered that without this, every parameter with the negative lower boundary would opt to maximize itself over the generations disregarding whether that is good or bad. For example, the pirates began dancing with one another since their interest in each other was maximized instead of minimized.
 
 ## Determining Generation parameters
@@ -60,16 +60,20 @@ The resulting graphs are:
 As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1. My reasoning is that I can still compare the average data, but overall I am more interested in finding whether the learning ability is greater compared to the random mutation.
 
 
-The 0.5 Graph has a great learning curve but has way too low average values to be useable. It has a steady but slow learning curve beginning with quite low values and climbing slowly.
+The 0.5 Graph has a great learning curve but low average values. It has a steady but slow learning curve beginning with quite low values and climbing slowly.
 1.5 as a value has a more subtle learning curve for the maximum values but has better average values over the generations and better starting values.
 Furthermore, the minimum and average learning curves show a promising increase.
 Based on these circumstances I tried the last test with 1.25 for the value, hoping for a compromise between the learning curve of **b=1** with the good learning curves and **b=1.5** with the great average values.
 
 As you can see the results of the tests are what I was deducing. This also means that we can conclude that a higher b will give us better starting values and over 500 generations more average points, while a lower b will give us a better increase over time, but lower values at the start, giving us lower average points over the 500 generations.
 
-Because 1.25 is a great middle-ground giving us the best of both, it will be the contest or for the experiment against the random mutation.
+Because 1.25 and 0.5 are both interesting in their own regards I already started the tests for the random mutation algorithm to gather data on better min and max values for the different ship parameter. I found that the weight values are way more efficient when they get a maximum at 50 and still keep a negative minimum, while I logically deduced that all of the minimum parameters for sight and speed are way too. With the new parameters, I tested my two contestants for **b** (0.5 and 1.25) and their individual strengths stayed the same, but the maximum would not go up anymore, but in the case of 1.25 it would even fall now. With these results, 0.5 is the clear winner and will be challenging the random mutation.
 
+## Comparing the two mutations forms
 
+To compare the two forms I will be performing 20 tests each and make Graphs out of them. I will compare their trends, their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
+
+Both will use the same parameter configuration and the environment is still being created deterministically.
 
 
 
