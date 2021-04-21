@@ -41,7 +41,7 @@ This was necessary since I discovered that without this, every parameter with th
 ## Determining Generation parameters
 Since the project only implements lower boundaries for most of the parameters, I will have to add most of the upper boundaries and the missing lower ones. To do this I monitored the values for a few simulations and added about ~20% extra for the boundaries.
 
-With this, I started testing with the non-uniform mutation for good parameters in the test environment. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations.
+With this, I started testing with the non-uniform mutation for good parameters in the test environment. For the random values I am using deterministic random values so that all versions are working under the same conditions. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations.
 
 ### Note
 I did not make the multiple-choice decision on how the boats and pirates act deterministically. This is because I do not want the simulation to be convoluted by an unlucky selection of seeds and do want to see whether the algorithms can hold their learning curves stable even though there is some randomness involved. Furthermore, this makes it more valuable to run multiple simulations and find out how big the differences are. With this, I can also prove that the AI learns and evolves stable even under slightly random circumstances.
@@ -75,7 +75,15 @@ To compare the two forms I will be performing 10 tests each and make Graphs out 
 
 Both will use the same parameter configuration and the environment is still being created deterministically.
 
+As we can see the learning trend in the random mutation is actually better than the one of the multi-non-uniform mutation. The minimum, average and maximum points are growing mostly evenly and in a steady manner. But this is only at first glance. Looking at the data more closely you can determine that the multi-non-linear mutation finds its maximum values in the first few generations and afterwards it only optimizes distribution, meaning that the minimum values and with them the average grow. This may be slower than the random mutation, but because the initial top values are so high from the beginning the overall points gathered by the pirates are higher over the entire evolution. In the simplified graph, we can even see that the multi-nun-uniform mutation is more stable in its evolution and holds up its growth until the end, while the random mutation starts losing efficiency in the last generations.
 
+Furthermore, the non-uniform variant has the highest max, min and average values overall, meaning that at its smartest point it was smarter than the random mutation at its smartest point.
+
+## Conclusion
+The data can be explained by the nature of the algorithms. Since the random mutation mostly depends on selecting previously successful parents and copying them with little difference, it makes sense that it has its ups and downs but overall keeps a clean evolution until it found the "optimal parents" and then it starts losing efficiency. 
+The non-uniform mutation on the other side tries to check different extremes at the beginning, thus finding optimal values early on for singular pirates and then slowly closing in on optimal overall distribution. This is because of our **f(G)** which starts off with values close to 1 and shrinks to values close to 0 later on.
+
+We can conclude that the multi-non-uniform mutation is working a lot faster and gives a better result, but needs a lot of preparation work to determine useable parameter and it is harder to interpret than the random mutation. Especially if we are trying to optimize our AI in a specific way. 
 
 Resources:
 
