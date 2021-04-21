@@ -73,7 +73,19 @@ Because 1.25 and 0.5 are both interesting in their own regards I already started
 
 To compare the two forms I will be performing 10 tests each and make Graphs out of them. I will compare their trends, their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
 
-Both will use the same parameter configuration and the environment is still being created deterministically.
+Both use the same parameter configuration and the environment is still being created deterministically.
+
+### average multi-non-uniform mutation over 10 simulations of 500 generations
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/NU_mutation_over10gen.png]]
+
+###simplified average multi-non-uniform mutation over 10 simulations of 500 generations
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/NU_mutation_over10gen_simplified.png]]
+
+###average random mutation over 10 simulations of 500 generations
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/random_mutation_over10gen.png]]
+
+###simplified random mutation over 10 simulations of 500 generations
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/random_mutation_over10gen_simplified.png]]
 
 As we can see the learning trend in the random mutation is actually better than the one of the multi-non-uniform mutation. The minimum, average and maximum points are growing mostly evenly and in a steady manner. But this is only at first glance. Looking at the data more closely you can determine that the multi-non-linear mutation finds its maximum values in the first few generations and afterwards it only optimizes distribution, meaning that the minimum values and with them the average grow. This may be slower than the random mutation, but because the initial top values are so high from the beginning the overall points gathered by the pirates are higher over the entire evolution. In the simplified graph, we can even see that the multi-nun-uniform mutation is more stable in its evolution and holds up its growth until the end, while the random mutation starts losing efficiency in the last generations.
 
