@@ -97,7 +97,7 @@ The non-uniform mutation on the other side tries to check different extremes at 
 
 We can conclude that the multi-non-uniform mutation is working a lot faster and gives a better result, but needs a lot of preparation work to determine useable parameter and it is harder to interpret than the random mutation. Especially if we are trying to optimize our AI in a specific way. 
 
-Resources:
+##Resources:
 
 Houck, C. R., Joines, J., & Kay, M. G. (1995). A genetic algorithm for function optimization: a Matlab implementation. Ncsu-ie tr, 95(09), 1-10.
 
