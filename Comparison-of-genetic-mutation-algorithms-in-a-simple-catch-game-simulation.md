@@ -72,7 +72,7 @@ All of the following Graphs are going to have the following:
 * Blue data for the minimum value in each generation
 * Yellow data for the average value in each generation
 * a trend line for each color
-Since my basic theory was that **0.5 <= b <= 3** the first 3 tests use 1,2 and 3 as values for **b**.
+Since my basic theory was that **0.5 <= b <= 3** the first 3 tests use 1, 2 and 3 as values for **b**.
 
 The resulting graphs are:
 
