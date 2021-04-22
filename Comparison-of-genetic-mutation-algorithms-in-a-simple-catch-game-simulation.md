@@ -12,7 +12,7 @@ In the repository, we find that both pirates and boats are mutating over the gen
 
 ## What is going to be compared
 We will be comparing the non-uniform mutation under the use of different shape parameters.
-At this stage, we will be comparing their trend lines of the minimal, maximal and average points throughout the generations, as well as their average minimal, maximal and average points in total.
+At the first stage, we will be comparing their trend lines of the minimal, maximal and average points throughout the generations, as well as their average minimal, maximal and average points in total.
 
 In the second phase, I will be testing the winning implementation against the pre-implemented mutation. I will keep the pre-implemented mutation non-deterministically and make a series of simulations, to avoid getting circumstantial data.
 
