@@ -20,6 +20,7 @@ Here I will compare the best worst and average outcomes in points for both mutat
 
 
 ## Multi-non-uniform mutation
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/formula.png]]
 The Multi-non-uniform mutation uses the non-uniform mutation not on just a single random parameter, but on all of them.
 The formula that is applied to each parameter every generation is:
 //image
