@@ -4,7 +4,7 @@
 AI is used in an ever-growing variety of different fields. In order to process data efficiently, they make use of many different parameters, whose perfect values are often hard to determine. In order to find these parameters efficiently, AI's are made to teach themselves. This process is called machine learning and can go even deeper than just changing parameters. For our project, we will be using one of the machine learning techniques - genetic mutation. This is a technique where our AI has to go through many generations, letting only its successful incarnations reproduce. After the reproduction it will mutate, meaning that some of its parameters will change based on an algorithm.
 
 This document will elaborate on the multi-non-uniform algorithm by Houck, C R. (1995) and will compare it to a simple random mutation.
-The parent selection will be done in a simple straight forward way that excludes any kind of chance or evolution to ensure validation of our data.
+The parent selection will be done in a simple straight forward way that excludes any kind of chance to ensure validation of our data.
 
 The project used is based on a repository from Yvens Rebouças Serpa. There we have a simple game where pirates hunt boats, that hunt for treasure.
 A pirate gains few points for treasures and many for a boat, while a boat gains a medium amount for treasures and dies when caught by a pirate.
