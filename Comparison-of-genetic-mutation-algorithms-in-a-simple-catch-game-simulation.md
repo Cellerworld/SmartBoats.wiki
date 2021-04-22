@@ -64,7 +64,7 @@ I did not make the multiple-choice decision on how the boats and pirates act det
 
 Next, I started 100 generation tests to further test the used boundaries and see whether my deterministic approach holds true for more generations. The idea here is not that it has to be the same for every simulation, but that the trend should stay roughly the same. This worked out, but I found that there are some semi-random events happening too often, such as pirates hugging each other instead of hunting for boats/treasure, which is why I adjusted weights and made the variant of the non-uniform mutation for **r1 < 0.5**.
 
-I discovered that increasing the number of boats to 60 and the simulation time to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
+I discovered that increasing the number of boats from 30 to 60 and the simulation time from 5 to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
 
 # Comparing different b
 All of the following Graphs are going to have the following:
