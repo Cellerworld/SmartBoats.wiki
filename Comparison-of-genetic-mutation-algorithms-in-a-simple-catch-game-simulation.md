@@ -27,7 +27,7 @@ The formula that is applied to each parameter every generation is:
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/formula.png]]
 
 besides the information displayed here, we also have to note that **ai** and **bi** are boundary values for the min and max value of the parameter.
-This has a 50-50 chance of either increasing or decreasing the parameter value. As for how I will begin with taking a look at the function graph **f(G)**.
+This has a 50-50 chance of either increasing or decreasing the parameter value. As for how it does that, I will begin with taking a look at the function graph **f(G)**.
 
 ### Function Graph with b=2
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/function_b2.png]]
