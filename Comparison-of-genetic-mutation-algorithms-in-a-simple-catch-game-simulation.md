@@ -103,7 +103,7 @@ Based on these circumstances I tried the last test with 1.25 for the value, hopi
 
 As you can see the results of the tests are what I was deducing. This also means that we can conclude that a higher b will give us better starting values and over 500 generations more average points, while a lower b will give us a better increase over time, but lower values at the start, giving us lower average points over the 500 generations.
 
-Because 1.25 and 0.5 are both interesting in their own regards I already started the tests for the random mutation algorithm to gather data on better min and max values for the different ship parameter. I found that the weight values are way more efficient when they get a maximum at 50 and still keep a negative minimum of 10, while I logically deduced that all of the minimum parameters for sight and speed are way too low as well since being only able to look in a 1-degree angle for few centimetres, is the same as being blind and would never be relevant data. With the new parameters, I tested my two contestants for **b** (0.5 and 1.25) and their individual strengths stayed the same, but the maximum would not go up anymore, but in the case of 1.25 it would even fall now. With these results, 0.5 is the clear winner and will be challenging the random mutation.
+Because 1.25 and 0.5 are both interesting in their own regards I already started the tests for the random mutation algorithm to gather data on better min and max values for the different ship parameter. I found that the weight values are way more efficient when they get a maximum at 50 and still keep a negative minimum of -10, while I logically deduced that all of the minimum parameters for sight and speed are way too low as well since being only able to look in a 1-degree angle for few centimetres, is the same as being blind and would never be relevant data. With the new parameters, I tested my two contestants for **b** (0.5 and 1.25) and their individual strengths stayed the same, but the maximum would not go up anymore. Furthermore, it even falls down in the case of 1.25. With these results, 0.5 is the clear winner and will be challenging the random mutation.
 
 ### b = 0.5 with after min and max parameter optimization
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b05_test2.png]]
@@ -112,7 +112,7 @@ Because 1.25 and 0.5 are both interesting in their own regards I already started
 
 ## Comparing the two mutations forms
 
-To compare the two forms I will be performing 10 tests each and make Graphs out of them. I will compare their trends, their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
+To compare the two forms I will be performing 10 tests each and make Graphs out of them. I will compare their trends and their average points over the 500 generations and a simplified Graph to view growth within a specific time frame.
 
 Both use the same parameter configuration and the environment is still being created deterministically.
 
@@ -134,13 +134,13 @@ Both use the same parameter configuration and the environment is still being cre
 ### average data for the random mutation of all simulations over 500 generations
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/random_mutation_over10gen_averages.png]]
 
-As we can see the learning trend in the random mutation is actually better than the one of the multi-non-uniform mutation. The minimum, average and maximum points are growing mostly evenly and in a steady manner. But this is only at first glance. Looking at the data more closely you can determine that the multi-non-linear mutation finds its maximum values in the first few generations and afterwards it only optimizes distribution, meaning that the minimum values and with them the average grow. This may be slower than the random mutation, but because the initial top values are so high from the beginning the overall points gathered by the pirates are higher over the entire evolution. In the simplified graph, we can even see that the multi-nun-uniform mutation is more stable in its evolution and holds up its growth until the end, while the random mutation starts losing efficiency in the last generations.
+As we can see the learning trend in the random mutation is actually better than the one of the multi-non-uniform mutation. The minimum, average and maximum points are growing mostly evenly and in a steady manner. But this is only at first glance. Looking at the data more closely you can determine that the multi-non-linear mutation finds its maximum values in the first few generations and afterwards it only optimizes distribution, meaning that the minimum values and with them the average grow. This may be slower than the random mutation, but because the initial top values are so high from the beginning the overall points gathered by the pirates are higher over the entire evolution. In the simplified graph, we can even see that the multi-non-uniform mutation is more stable in its evolution and holds up its growth until the end, while the random mutation starts losing efficiency in the last generations.
 
 Furthermore, the non-uniform variant has the highest max, min and average values overall, meaning that at its smartest point it was smarter than the random mutation at its smartest point.
 
 ## Conclusion
 The data can be explained by the nature of the algorithms. Since the random mutation mostly depends on selecting previously successful parents and copying them with little difference, it makes sense that it has its ups and downs but overall keeps a clean evolution until it found the "optimal parents" and then it starts losing efficiency. 
-The non-uniform mutation on the other side tries to check different extremes at the beginning, thus finding optimal values early on for singular pirates and then slowly closing in on optimal overall distribution. This is because of our **f(G)** which starts off with values close to 1 and shrinks to values close to 0 later on.
+The non-uniform mutation on the other hand tries to check different extremes at the beginning, thus finding optimal values early on for singular pirates and then slowly closing in on optimal overall distribution. This is because of our **f(G)** which starts off with values close to 1 and shrinks to values close to 0 later on.
 
 We can conclude that the multi-non-uniform mutation is working a lot faster and gives a better result, but needs a lot of preparation work to determine useable parameter and it is harder to interpret than the random mutation. Especially if we are trying to optimize our AI in a specific way. 
 
