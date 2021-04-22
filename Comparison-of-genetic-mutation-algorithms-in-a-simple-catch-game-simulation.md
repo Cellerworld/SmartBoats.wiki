@@ -53,7 +53,7 @@ This was necessary since I discovered that without this, every parameter with th
 ## Determining Generation parameters
 Since the project only implements lower boundaries for most of the parameters, I will have to add most of the upper boundaries and the missing lower ones. To do this I monitored the values for a few simulations and added about ~20% extra for the boundaries.
 
-With this, I started testing with the non-uniform mutation for good parameters in the test environment. For the random values I am using deterministic random values so that all versions are working under the same conditions. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations.
+With this, I started testing with the non-uniform mutation for good parameters in the test environment. For the random values, I am using deterministic random values so that all versions are working under the same conditions. I used the shape parameter **b = 2**. I first ran quick 10 generation tests and adjusted boundaries and made a deterministic environment by replacing all random calls with seeded system random calls from class variables. In all of the following, I already adjusted the boats to be generated with the same parameters and in the same amount every generation. Their positions are deterministically random, so not every generation looks the same but every **generation i = generation j where i==j** in different simulations.
 
 ### Note
 I did not make the multiple-choice decision on how the boats and pirates act deterministically. This is because I do not want the simulation to be convoluted by an unlucky selection of seeds and do want to see whether the algorithms can hold their learning curves stable even though there is some randomness involved. Furthermore, this makes it more valuable to run multiple simulations and find out how big the differences are. With this, I can also prove that the AI learns and evolves stable even under slightly random circumstances.
@@ -63,19 +63,39 @@ Next, I started 100 generation tests to further test the used boundaries and see
 I discovered that increasing the number of boats to 60 and the simulation time to 6 seconds also increases the stability of the simulation data over multiple simulations, leaving less room for randomness and making the output data bigger in size, which helps in determining growth more precisely.
 
 # Comparing different b
+All of the following Graphs are going to have the following:
+* Red data for the maximum value in each generation
+* Blue data for the minimum value in each generation
+* Yellow data for the average value in each generation
+* a trend line for each color
 Since my basic theory was that **0.5 <= b <= 3** the first 3 tests use 1,2 and 3 as values for **b**.
 
 The resulting graphs are:
 
+### Graph over 500 generations with b=1
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b1.png]]
 
+### Graph over 500 generations with b=2
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b2.png]]
+
+### Graph over 500 generations with b=3
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b3.png]]
 
 As you can see 1 is the winner if we look at the evolution trend, but if we consider the average amount of points over the entire 500 generations 3 actually comes out at the top with 2 following closely. Another interesting fact is that 2 seems to be trying to minimize the gap between highest and lowest points and distribute points evenly throughout all of the pirates. But since I do not want to build a communistic pirate society I will be making new tests with 0.5 and 1.5 against 1. My reasoning is that I can still compare the average data, but overall I am more interested in finding whether the learning ability is greater compared to the random mutation.
 
+### Graph over 500 generations with b=0.5
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b05.png]]
+
+### Graph over 500 generations with b=1.5
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b15.png]]
 
 The 0.5 Graph has a great learning curve but low average values. It has a steady but slow learning curve beginning with quite low values and climbing slowly.
 1.5 as a value has a more subtle learning curve for the maximum values but has better average values over the generations and better starting values.
 Furthermore, the minimum and average learning curves show a promising increase.
 Based on these circumstances I tried the last test with 1.25 for the value, hoping for a compromise between the learning curve of **b=1** with the good learning curves and **b=1.5** with the great average values.
+
+### Graph over 500 generations with b=125
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b1.png]]
 
 As you can see the results of the tests are what I was deducing. This also means that we can conclude that a higher b will give us better starting values and over 500 generations more average points, while a lower b will give us a better increase over time, but lower values at the start, giving us lower average points over the 500 generations.
 
