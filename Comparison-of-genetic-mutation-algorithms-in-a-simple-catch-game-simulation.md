@@ -77,6 +77,7 @@ All of the following Graphs are going to have the following:
 * a trend line for each color
 Since my basic theory was that **0.5 <= b <= 3** the first 3 tests use 1, 2 and 3 as values for **b**.
 
+With the described setup I ran 3 tests for each different b value over 500 generations each
 The resulting graphs are:
 
 ### Graph over 500 generations with b=1
