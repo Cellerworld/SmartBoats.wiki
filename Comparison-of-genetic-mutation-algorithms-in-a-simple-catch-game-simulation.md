@@ -41,7 +41,7 @@ This has a 50-50 chance of either increasing or decreasing the parameter value. 
 ### Closeup function Graph with b=3
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/function_b3_close.png]]
 
-As you can see we have a standard exponential graph at our hands, which is parable-like with positive b and goes from positive infinity to negative infinity when b is negative. Furthermore, we can note that the extreme value changes happen before and after the generations, we look out for.
+As you can see we have a standard exponential graph at our hands, which is parable-like with positive b and goes from positive infinity to negative infinity when b is negative. Furthermore, we can note that the extreme value changes happen before and after the generations, that we are looking at.
 This is because **f(G)** is only supposed to give us a non-uniform distribution of numbers between 0 and 1 while getting closer to 0 with each generation. We will notice that with higher **b** and lower **r1** we will approach 0 a lot faster. 
 So now that we understand the function, let's have a look at the rest of the formula.
 **xi +** shows only that we are indeed modifying the last value of the parameter and not simply making up a new one.
