@@ -10,6 +10,9 @@ The project used is based on a repository from Yvens Rebouças Serpa. There we h
 A pirate gains few points for collecting treasures and many for a boat, while a boat gains a medium amount for collecting treasures and dies when caught by a pirate. Treasure floats in the Ocean openly.
 In the repository, we find that both pirates and boats are mutating over the generations. For our purposes, we will cut the evolution of the boats entirely and leave them only with standard parameters in each generation, since evolving both sides would make it hard to compare the two different genetic algorithms with each other. The implemented chance-based mutation for the pirates has a random chance to mutate each parameter every generation for a random percentage.
 
+### Screenshot of the game
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/game.png]]
+
 ## What is going to be compared
 We will be comparing the non-uniform mutation under the use of different shape parameters.
 At the first stage, we will be comparing their trend lines of the minimal, maximal and average points throughout the generations, as well as their average minimal, maximal and average points in total.
