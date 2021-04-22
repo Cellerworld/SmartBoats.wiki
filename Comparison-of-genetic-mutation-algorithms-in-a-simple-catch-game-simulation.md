@@ -8,7 +8,7 @@ The parent selection will be done in a simple straight forward way that excludes
 
 The project used is based on a repository from Yvens Rebouças Serpa. There we have a simple game where pirates hunt boats, that hunt for treasure.
 A pirate gains few points for treasures and many for a boat, while a boat gains a medium amount for treasures and dies when caught by a pirate.
-In the repository, we find that both pirates and boats are mutating over the generations. For our purposes, we will cut the evolution of the boats entirely and leave them only with standard parameters in each generation, since evolving both sides would make it hard to compare the two different genetic algorithms with another. The implemented chance-based mutation for the pirates has a random chance to mutate each parameter every generation for a random percentage.
+In the repository, we find that both pirates and boats are mutating over the generations. For our purposes, we will cut the evolution of the boats entirely and leave them only with standard parameters in each generation, since evolving both sides would make it hard to compare the two different genetic algorithms with each other. The implemented chance-based mutation for the pirates has a random chance to mutate each parameter every generation for a random percentage.
 
 ## What is going to be compared
 We will be comparing the non-uniform mutation under the use of different shape parameters.
