@@ -98,12 +98,17 @@ The 0.5 Graph has a great learning curve but low average values. It has a steady
 Furthermore, the minimum and average learning curves show a promising increase.
 Based on these circumstances I tried the last test with 1.25 for the value, hoping for a compromise between the learning curve of **b=1** with the good learning curves and **b=1.5** with the great average values.
 
-### Graph over 500 generations with b=125
+### Graph over 500 generations with b=1.25
 [[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b1.png]]
 
 As you can see the results of the tests are what I was deducing. This also means that we can conclude that a higher b will give us better starting values and over 500 generations more average points, while a lower b will give us a better increase over time, but lower values at the start, giving us lower average points over the 500 generations.
 
 Because 1.25 and 0.5 are both interesting in their own regards I already started the tests for the random mutation algorithm to gather data on better min and max values for the different ship parameter. I found that the weight values are way more efficient when they get a maximum at 50 and still keep a negative minimum of 10, while I logically deduced that all of the minimum parameters for sight and speed are way too low as well since being only able to look in a 1-degree angle for few centimetres, is the same as being blind and would never be relevant data. With the new parameters, I tested my two contestants for **b** (0.5 and 1.25) and their individual strengths stayed the same, but the maximum would not go up anymore, but in the case of 1.25 it would even fall now. With these results, 0.5 is the clear winner and will be challenging the random mutation.
+
+### b = 0.5 with after min and max parameter optimization
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b05_test2.png]]
+### b = 1.25 with after min and max parameter optimization
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/graph_b125_test2.png]]
 
 ## Comparing the two mutations forms
 
