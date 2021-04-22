@@ -20,10 +20,12 @@ Here I will compare the best worst and average outcomes in points for both mutat
 
 
 ## Multi-non-uniform mutation
-[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/formula.png]]
+
 The Multi-non-uniform mutation uses the non-uniform mutation not on just a single random parameter, but on all of them.
 The formula that is applied to each parameter every generation is:
-//image
+
+[[https://github.com/Cellerworld/SmartBoats/blob/unity2020.2/Assets/Data/images/formula.png]]
+
 besides the information displayed here, we also have to note that **ai** and **bi** are boundary values for the min and max value of the parameter.
 This has a 50-50 chance of either increasing or decreasing the parameter value. As for how I will begin with taking a look at the function graph **f(G)**.
 
